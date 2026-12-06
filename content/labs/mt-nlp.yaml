@@ -7,6 +7,8 @@ icon: "mt-nlp"
 overview:
   about: |
     The MT-NLP Lab works across a wide span of natural language processing: syntax and parsing, semantics, discourse, and machine translation. Its models draw on both linguistics and machine learning, with a steady focus on Indian languages. The lab also builds datasets and tools for Indian languages and contributes to the open-source community. Work here has long fed national machine translation efforts and the centre's wider language-resource output.
+
+    MT-NLP Lab outputs include the BhashaVerse models for Indian-language translation and the Bhashik datasets for Indian-language pairs. <a href="/blog/bhashaverse-translation-models/">Read about the release</a>.
   highlights:
     - "Developing computational models for Indian languages"
     - "Semantic parsing and discourse representation"
