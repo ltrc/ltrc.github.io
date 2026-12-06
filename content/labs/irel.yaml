@@ -1,14 +1,16 @@
 name: "IREL"
 slug: irel
 tagline: "Information Retrieval and Extraction Lab"
-description: "Solving research problems in Information Retrieval, Extraction and Access."
+description: "Solving research problems in information retrieval, extraction and access."
 icon: "irel"
 
 overview:
   about: |
-    The Information Retrieval and Extraction Lab (iREL) focuses on solving research problems in the areas of Information Retrieval (IR), Extraction (IE) and Access (IA).
+    The Information Retrieval and Extraction Lab studies how to find, extract and access information. Its research spans semantic and cross-language search, social media analysis, summarisation and text generation.
 
-    The lab's research spans social media analysis, summarization, semantic search, text generation, and cloud computing. Our research papers have been published at top conferences worldwide including AAAI, ACL, EMNLP, CIKM and more.
+    The lab applies this work to detecting hate speech and fake news and expanding Indian-language Wikipedia. Its papers have appeared at AAAI, ACL, EMNLP, CIKM and WWW. Industry and government partners support several projects.
+
+    Vasudeva Varma, Professor and Centre Head, leads the lab. Manish Gupta and Niyati Chhaya are adjunct faculty.
   highlights:
     - "Information retrieval and semantic search"
     - "Social media analysis and mining"
@@ -18,13 +20,13 @@ overview:
 
 research_areas:
   - title: "Information Retrieval"
-    description: "Research on semantic search, cross-language information retrieval, and personalized information access systems."
+    description: "Semantic search, cross-language information retrieval and personalised information access."
   - title: "Social Media Analysis"
-    description: "Mining and analyzing social media content for insights, trend detection, and sentiment analysis."
-  - title: "Text Summarization"
-    description: "Automatic summarization techniques for generating concise representations of large text documents."
+    description: "Mining social media content to identify trends and analyse sentiment."
+  - title: "Text Summarisation"
+    description: "Automatically creating concise, faithful summaries of long documents."
   - title: "Text Generation"
-    description: "Natural language generation systems for producing coherent and contextually appropriate text."
+    description: "Generating coherent, context-aware text."
 
 projects:
   - title: "Project Angel"
