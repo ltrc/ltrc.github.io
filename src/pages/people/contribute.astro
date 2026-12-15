@@ -1,12 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import { getSingle } from '../../lib/content';
 
 const title = 'Update your LTRC profile';
 const description = 'Current students and alumni can add a profile, correct an existing listing, or request a move to the Alumni directory.';
-const formUrl = import.meta.env.PEOPLE_PROFILE_FORM_URL?.trim();
-const contactEmail = (await getSingle('site')).footer.contact?.email;
+const formUrl = 'https://ltrc.iiit.ac.in/forms/forms/ltrc-student-and-alumni-profile-updates-fzqge2';
 ---
 
 <Base title={title} description={description}>
@@ -33,17 +31,7 @@ const contactEmail = (await getSingle('site')).footer.contact?.email;
         </ul>
         <p>Include only information you’re comfortable sharing in the public directory.</p>
         <h2>Send your request</h2>
-        {formUrl ? (
-          <p><a class="btn btn--primary" href={formUrl}>Open the student and alumni profile form</a></p>
-        ) : contactEmail ? (
-          <p>
-            The Google Form is being prepared. In the meantime,
-            <a href={`mailto:${contactEmail}?subject=LTRC%20directory%20profile`}>email the LTRC office</a>
-            with your profile details or corrections.
-          </p>
-        ) : (
-          <p>The Google Form is being prepared. Please check back for the link.</p>
-        )}
+        <p><a class="btn btn--primary" href={formUrl}>Open the student and alumni profile form</a></p>
         <p>The LTRC team reviews submissions before publishing updates to the directory.</p>
       </div>
     </div>
@@ -70,9 +58,5 @@ const contactEmail = (await getSingle('site')).footer.contact?.email;
 
   .contribution p {
     margin-top: 0.75rem;
-  }
-
-  .contribution a:not(.btn) {
-    text-decoration: underline;
   }
 </style>

@@ -2,9 +2,8 @@
 
 For student and alumni listings, use the [profile contribution page](https://ltrc.iiit.ac.in/people/contribute/)
 to request a new profile, a correction, or a move from a student listing to
-Alumni. Maintainers can set `PEOPLE_PROFILE_FORM_URL` at build time to the
-published Google Form’s response URL. The page points to the LTRC office while
-the form is being prepared.
+Alumni. The page links to the student and alumni profile form hosted on LTRC’s
+OpnForm instance.
 
 Use one form for both groups. Ask for the request type, full name, programme or
 role, current student or alumni status, and an email for private follow-up.
