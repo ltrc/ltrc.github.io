@@ -1,0 +1,79 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import { getSingle } from '../../../lib/content';
+
+const title = 'Contribute to the alumni directory';
+const description = 'Add your LTRC alumni profile, update an existing listing, or move your student profile to Alumni.';
+const formUrl = import.meta.env.ALUMNI_PROFILE_FORM_URL?.trim();
+const contactEmail = (await getSingle('site')).footer.contact?.email;
+---
+
+<Base title={title} description={description}>
+  <PageHeader
+    title={title}
+    description={description}
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'People', href: '/people/' },
+      { label: 'Alumni', href: '/people/alumni/' },
+      { label: 'Contribute' },
+    ]}
+  />
+
+  <section class="page-section">
+    <div class="container">
+      <div class="contribution">
+        <h2>What to include</h2>
+        <ul>
+          <li>Your full name and your LTRC programme or role.</li>
+          <li>Your graduation year, if known.</li>
+          <li>Any qualifications, advisor or research details, and lab affiliations you want listed.</li>
+          <li>A public email address or webpage, if you want either displayed.</li>
+          <li>For a correction or a move to Alumni, the name on your current listing and what should change or be removed.</li>
+        </ul>
+        <p>Include only information you’re comfortable sharing in the public directory.</p>
+        <h2>Send your request</h2>
+        {formUrl ? (
+          <p><a class="btn btn--primary" href={formUrl}>Open the alumni profile form</a></p>
+        ) : contactEmail ? (
+          <p>
+            The Google Form is being prepared. In the meantime,
+            <a href={`mailto:${contactEmail}?subject=LTRC%20alumni%20profile`}>email the LTRC office</a>
+            with your profile details or corrections.
+          </p>
+        ) : (
+          <p>The Google Form is being prepared. Please check back for the link.</p>
+        )}
+        <p>The LTRC team reviews submissions before publishing updates to the directory.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contribution {
+    max-width: 42rem;
+  }
+
+  .contribution h2:not(:first-child) {
+    margin-top: 2rem;
+  }
+
+  .contribution ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+  }
+
+  .contribution li + li {
+    margin-top: 0.5rem;
+  }
+
+  .contribution p {
+    margin-top: 0.75rem;
+  }
+
+  .contribution a:not(.btn) {
+    text-decoration: underline;
+  }
+</style>

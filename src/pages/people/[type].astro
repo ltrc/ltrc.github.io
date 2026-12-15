@@ -24,6 +24,7 @@ interface Props {
 }
 
 const { members, config } = Astro.props;
+const isAlumni = Astro.params.type === 'alumni';
 ---
 
 <Base title={config.label} description={config.description}>
@@ -36,8 +37,13 @@ const { members, config } = Astro.props;
 
   <section class="page-section">
     <div class="container">
+      {isAlumni && (
+        <p class="directory-contribute">
+          <a class="btn btn--outline" href="/people/alumni/contribute/">Update or add your alumni profile</a>
+        </p>
+      )}
       {members.length > 0 ? (
-        <PeopleDirectory groups={[{ members }]} showControls={Astro.params.type === 'alumni'} />
+        <PeopleDirectory groups={[{ members }]} showControls={isAlumni} />
       ) : (
         <p class="muted-note">No members listed in this category yet.</p>
       )}
@@ -45,3 +51,9 @@ const { members, config } = Astro.props;
   </section>
 
 </Base>
+
+<style>
+  .directory-contribute {
+    margin-bottom: 1.5rem;
+  }
+</style>

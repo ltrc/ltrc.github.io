@@ -1,5 +1,13 @@
 # Updating your information on the LTRC website
 
+For alumni listings, use the [alumni contribution page](https://ltrc.iiit.ac.in/people/alumni/contribute/)
+to request a new profile, a correction, or a move from a student listing to
+Alumni. Maintainers can set `ALUMNI_PROFILE_FORM_URL` at build time to the
+published Google Form’s response URL. The page points to the LTRC office while
+the form is being prepared.
+
+For direct edits, follow the instructions below.
+
 Edit [`content/people.yaml`](content/people.yaml) and search for your name under
 `members:`. Update the fields in your entry using the reference below. If you
 are not listed yet, add an entry under the appropriate category comment.
