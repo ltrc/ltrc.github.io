@@ -1,11 +1,11 @@
 ---
-import Base from '../../../layouts/Base.astro';
-import PageHeader from '../../../components/PageHeader.astro';
-import { getSingle } from '../../../lib/content';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { getSingle } from '../../lib/content';
 
-const title = 'Contribute to the alumni directory';
-const description = 'Add your LTRC alumni profile, update an existing listing, or move your student profile to Alumni.';
-const formUrl = import.meta.env.ALUMNI_PROFILE_FORM_URL?.trim();
+const title = 'Update your LTRC profile';
+const description = 'Current students and alumni can add a profile, correct an existing listing, or request a move to the Alumni directory.';
+const formUrl = import.meta.env.PEOPLE_PROFILE_FORM_URL?.trim();
 const contactEmail = (await getSingle('site')).footer.contact?.email;
 ---
 
@@ -16,7 +16,6 @@ const contactEmail = (await getSingle('site')).footer.contact?.email;
     breadcrumbs={[
       { label: 'Home', href: '/' },
       { label: 'People', href: '/people/' },
-      { label: 'Alumni', href: '/people/alumni/' },
       { label: 'Contribute' },
     ]}
   />
@@ -26,7 +25,7 @@ const contactEmail = (await getSingle('site')).footer.contact?.email;
       <div class="contribution">
         <h2>What to include</h2>
         <ul>
-          <li>Your full name and your LTRC programme or role.</li>
+          <li>Your full name, your LTRC programme or role, and whether you are a current student or an alum.</li>
           <li>Your graduation year, if known.</li>
           <li>Any qualifications, advisor or research details, and lab affiliations you want listed.</li>
           <li>A public email address or webpage, if you want either displayed.</li>
@@ -35,11 +34,11 @@ const contactEmail = (await getSingle('site')).footer.contact?.email;
         <p>Include only information you’re comfortable sharing in the public directory.</p>
         <h2>Send your request</h2>
         {formUrl ? (
-          <p><a class="btn btn--primary" href={formUrl}>Open the alumni profile form</a></p>
+          <p><a class="btn btn--primary" href={formUrl}>Open the student and alumni profile form</a></p>
         ) : contactEmail ? (
           <p>
             The Google Form is being prepared. In the meantime,
-            <a href={`mailto:${contactEmail}?subject=LTRC%20alumni%20profile`}>email the LTRC office</a>
+            <a href={`mailto:${contactEmail}?subject=LTRC%20directory%20profile`}>email the LTRC office</a>
             with your profile details or corrections.
           </p>
         ) : (

@@ -12,7 +12,7 @@ export const PEOPLE_CATEGORIES = [
   { type: 'alumni', label: 'Alumni', href: '/people/alumni', description: 'Past students, researchers, and faculty of LTRC.' },
 ] as const;
 
-const STUDENT_TYPES = ['phd', 'ms', 'btech'];
+export const STUDENT_TYPES = ['phd', 'ms', 'btech'];
 
 /** Members of a single category type, preserving source order. */
 export function membersByType(members: Member[], type: string): Member[] {

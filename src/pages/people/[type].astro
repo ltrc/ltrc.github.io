@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import PeopleDirectory from '../../components/PeopleDirectory.astro';
 import { getSingle } from '../../lib/content';
-import { PEOPLE_CATEGORIES, membersByType, type Member } from '../../lib/people';
+import { PEOPLE_CATEGORIES, STUDENT_TYPES, membersByType, type Member } from '../../lib/people';
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const allMembers = (await getSingle('people')).members;
@@ -25,6 +25,7 @@ interface Props {
 
 const { members, config } = Astro.props;
 const isAlumni = Astro.params.type === 'alumni';
+const canContribute = isAlumni || STUDENT_TYPES.includes(Astro.params.type ?? '');
 ---
 
 <Base title={config.label} description={config.description}>
@@ -37,9 +38,9 @@ const isAlumni = Astro.params.type === 'alumni';
 
   <section class="page-section">
     <div class="container">
-      {isAlumni && (
+      {canContribute && (
         <p class="directory-contribute">
-          <a class="btn btn--outline" href="/people/alumni/contribute/">Update or add your alumni profile</a>
+          <a class="btn btn--outline" href="/people/contribute/">Add or update your profile</a>
         </p>
       )}
       {members.length > 0 ? (

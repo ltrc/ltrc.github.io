@@ -31,8 +31,18 @@ const grouped = PEOPLE_CATEGORIES
         ))}
       </nav>
 
+      <p class="profile-link">
+        <a class="btn btn--outline" href="/people/contribute/">Add or update your student or alumni profile</a>
+      </p>
+
       <PeopleDirectory groups={grouped} />
     </div>
   </section>
 
 </Base>
+
+<style>
+  .profile-link {
+    margin-bottom: 1.5rem;
+  }
+</style>
