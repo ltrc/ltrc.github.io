@@ -18,6 +18,7 @@ import yaml
 ROSTER = "https://raw.githubusercontent.com/ltrc/ltrc.github.io/main/content/people.yaml"
 DATABASE = Path("/var/lib/opnform-poller/profile-reviews.db")
 FIELDS = {
+    "private_email": "163d14ff-aef3-4c1a-acb5-6c40bb4f62d9",
     "action": "99c80fd0-777b-4806-bd98-374b1bc38048",
     "name": "655ef08a-85a5-42fa-b8c2-6d83ec262900",
     "type": "5e388378-d5dc-4444-b09b-ecb5e830b43f",
@@ -210,6 +211,9 @@ def main():
     data = next((item for number, item in submissions() if number == args.id), None)
     if not data:
         raise ValueError("Completed submission not found.")
+    private_email = data.pop("private_email", None)
+    if args.action == "show":
+        print(f"Private follow-up email: {private_email!r}" if private_email else "Private follow-up email: missing")
     for key, value in data.items():
         if value:
             print(f"{key}: {value!r}")
