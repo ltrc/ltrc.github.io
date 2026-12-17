@@ -79,14 +79,13 @@ def proposed_member(members, data, target, remove):
     elif action in ("Update a profile", "Move my student profile to Alumni"):
         lookup = target or data.get("current") or name
         matches = [i for i, row in enumerate(members)
-                   if normalize(row["name"]) == normalize(lookup)
-                   or row.get("page") == lookup.strip()]
+                   if row.get("type") in CATEGORIES.values()
+                   and (normalize(row["name"]) == normalize(lookup)
+                        or row.get("page") == lookup.strip())]
         if len(matches) != 1:
             raise ValueError("Need one match. Use --target with the exact listing name or webpage.")
         index = matches[0]
         member = members[index].copy()
-        if member.get("type") not in CATEGORIES.values():
-            raise ValueError("Only student and alumni profiles can be edited here.")
         if action.startswith("Move") and (category != "alumni" or member["type"] == "alumni"):
             raise ValueError("A move requires a current student and Alumni as the destination.")
     else:
@@ -118,7 +117,10 @@ def proposed_member(members, data, target, remove):
     for i, row in enumerate(members):
         if i == index:
             continue
-        if normalize(row["name"]) == normalize(name) or (
+        same_name = normalize(row["name"]) == normalize(name)
+        if category == "alumni" and row.get("type") == "faculty" and same_name:
+            continue
+        if same_name or (
             member.get("email") and normalize(row.get("email", "")) == normalize(member["email"])
         ):
             raise ValueError("Another listing has this name or email. Resolve the duplicate manually.")
