@@ -142,7 +142,6 @@ OpnForm form 4. Replace 123 below with the submission ID.
 ```sh
 sudo ltrc-profiles show 123
 sudo ltrc-profiles approve 123
-sudo ltrc-profiles export 123 > ~/profile-123.patch
 ```
 
 Use `sudo ltrc-profiles reject 123` to decline a request. Both decisions require
@@ -156,21 +155,21 @@ Pass the same options to both `show` and `approve`. Resolve duplicate or
 ambiguous entries manually. If a patch is stale, review it against current
 main before applying any edits by hand.
 
-From a clean website checkout based on the latest main, import the approved
-patch and review the resulting change.
+After confirmation, approval sends the reviewed patch to the website server.
+The publisher checks the current roster, builds the site in a temporary
+checkout, commits only `content/people.yaml`, pushes main and runs the website
+deployment script. A successful request appears as `published`.
 
-```sh
-scp ltrc-ops:profile-123.patch /tmp/profile-123.patch
-git apply --check /tmp/profile-123.patch
-git apply /tmp/profile-123.patch
-git diff -- content/people.yaml
-npm run build
-```
+If the roster changed, review the new diff and approve again. If publication
+failed, run `sudo ltrc-profiles retry 123` to resume the approved request.
+The publisher checks Git history before committing so it can retry a failed
+deployment after a successful push. Use `sudo ltrc-profiles export 123` to
+inspect the saved patch.
 
-Commit and publish through the usual website workflow. Approval records a
-review decision independently of Git publication.
-
-The server runs `scripts/review_profiles.py` from `/opt/opnform-poller/` via
-`/usr/local/sbin/ltrc-profiles`. It uses Python 3, requests, PyYAML and the API
-settings in `/etc/opnform-poller.env`. The decision history and approved
-patches live in `/var/lib/opnform-poller/profile-reviews.db`.
+The review command runs `scripts/review_profiles.py` from
+`/opt/opnform-poller/` on ltrc-ops. It uses Python 3, requests, PyYAML and
+the API settings in `/etc/opnform-poller.env`. The decision history and patches
+live in `/var/lib/opnform-poller/profile-reviews.db`. The SSH key under
+`/etc/ltrc-profiles/` is restricted on the website server to running
+`scripts/publish_profile.py` installed under `~/.local/lib/ltrc-profiles/`.
+That directory also holds the repository deploy key and pinned GitHub host key.

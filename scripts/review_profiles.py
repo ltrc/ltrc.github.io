@@ -2,6 +2,8 @@
 """Review completed OpnForm profile submissions on ltrc-ops."""
 import argparse
 import difflib
+import hashlib
+import subprocess
 import json
 import os
 from pathlib import Path
@@ -146,11 +148,33 @@ def make_patch(source, data, target=None, remove=()):
                    "a/content/people.yaml", "b/content/people.yaml"))
 
 
+def publish(db, number, patch, base):
+    request = json.dumps({"id": number, "patch": patch, "base": base})
+    result = subprocess.run([
+        "ssh", "-T", "-i", "/etc/ltrc-profiles/publisher",
+        "-o", "BatchMode=yes", "-o", "IdentitiesOnly=yes",
+        "-o", "UserKnownHostsFile=/etc/ltrc-profiles/known_hosts",
+        "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=15",
+        "dan@ltrc.iiit.ac.in",
+    ], input=request, text=True)
+    if result.returncode == 42:
+        with db:
+            db.execute("DELETE FROM decisions WHERE id=? AND status='approved' AND patch=?",
+                       (number, patch))
+        raise ValueError("Approval expired because the roster changed. Run show again.")
+    if result.returncode:
+        raise ValueError(f"Publication incomplete. Retry with sudo ltrc-profiles retry {number}")
+    with db:
+        db.execute("UPDATE decisions SET status='published' WHERE id=? AND status='approved' AND patch=?",
+                   (number, patch))
+    print(f"Published request {number}.")
+
+
 def main():
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("list")
-    for action in ("show", "approve", "reject", "export"):
+    for action in ("show", "approve", "reject", "export", "retry"):
         command = commands.add_parser(action)
         command.add_argument("id", type=str)
         if action in ("show", "approve"):
@@ -162,15 +186,22 @@ def main():
     db.execute("""CREATE TABLE IF NOT EXISTS decisions (
         id TEXT PRIMARY KEY, status TEXT, reviewer TEXT, reviewed_at TEXT DEFAULT CURRENT_TIMESTAMP,
         patch TEXT)""")
+    if "base" not in {row[1] for row in db.execute("PRAGMA table_info(decisions)")}:
+        db.execute("ALTER TABLE decisions ADD COLUMN base TEXT")
     if args.action == "list":
         for number, data in submissions():
             decision = db.execute("SELECT status FROM decisions WHERE id=?", (number,)).fetchone()
             status = decision[0] if decision else "pending"
             print(number, status, repr(data["action"]), repr(data["name"]))
         return
-    row = db.execute("SELECT status, patch FROM decisions WHERE id=?", (args.id,)).fetchone()
+    row = db.execute("SELECT status, patch, base FROM decisions WHERE id=?", (args.id,)).fetchone()
+    if args.action == "retry":
+        if not row or row[0] != "approved" or not row[2]:
+            raise ValueError("No incomplete publication for this request.")
+        publish(db, args.id, row[1], row[2])
+        return
     if args.action == "export":
-        if not row or row[0] != "approved":
+        if not row or row[0] not in ("approved", "published"):
             raise ValueError("Only approved requests can be exported.")
         sys.stdout.write(row[1])
         return
@@ -182,11 +213,13 @@ def main():
     for key, value in data.items():
         if value:
             print(f"{key}: {value!r}")
+    base = None
     patch = None
     status = "rejected"
     if args.action != "reject":
         response = requests.get(ROSTER, timeout=20)
         response.raise_for_status()
+        base = hashlib.sha256(response.content).hexdigest()
         patch = make_patch(response.content.decode(), data, args.target, args.remove)
         print(patch)
         if args.action == "show":
@@ -195,9 +228,11 @@ def main():
     if input(f"Type {args.action} {args.id} to confirm: ") != f"{args.action} {args.id}":
         raise ValueError("Cancelled.")
     with db:
-        db.execute("INSERT INTO decisions(id,status,reviewer,patch) VALUES (?,?,?,?)",
-                   (args.id, status, os.environ.get("SUDO_USER", "root"), patch))
-    print(f"Request {args.id} {status}.")
+        db.execute("INSERT INTO decisions(id,status,reviewer,patch,base) VALUES (?,?,?,?,?)",
+                   (args.id, status, os.environ.get("SUDO_USER", "root"), patch, base))
+    print(f"Request {args.id} {status}.", flush=True)
+    if status == "approved":
+        publish(db, args.id, patch, base)
 
 
 if __name__ == "__main__":
