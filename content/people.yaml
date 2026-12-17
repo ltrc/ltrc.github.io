@@ -1239,6 +1239,13 @@ members:
     area: "Advisor: Parameswari Krishnamurthy"
     labs: ["MT-NLP Lab"]
 
+  - name: "Bharat Ram Ambati"
+    role: "CSD"
+    type: "alumni"
+    graduation_year: 2011
+    area: "Rajeev Sangal and Dipti Misra Sharma"
+    labs: ["MT-NLP Lab"]
+
   - name: "Nilanjan Sarkar"
     type: ms
     role: "MS by Research (CSE)"
