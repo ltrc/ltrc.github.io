@@ -18,6 +18,7 @@ import yaml
 ROSTER = "https://raw.githubusercontent.com/ltrc/ltrc.github.io/main/content/people.yaml"
 DATABASE = Path("/var/lib/opnform-poller/profile-reviews.db")
 FIELDS = {
+    "programme": "b5f51c1a-408a-4b43-80a8-036ef71880af",
     "private_email": "163d14ff-aef3-4c1a-acb5-6c40bb4f62d9",
     "action": "99c80fd0-777b-4806-bd98-374b1bc38048",
     "name": "655ef08a-85a5-42fa-b8c2-6d83ec262900",
@@ -48,7 +49,12 @@ def submissions():
         for item in payload["data"]:
             data = item["data"]
             if data.get("status") == "completed":
-                yield str(item["id"]), {key: data.get(field) for key, field in FIELDS.items()}
+                profile = {key: data.get(field) for key, field in FIELDS.items()}
+                # The original free-text role also holds custom answers for Others.
+                programme = profile.pop("programme")
+                if programme and programme != "Others":
+                    profile["role"] = programme
+                yield str(item["id"]), profile
         if not payload.get("links", {}).get("next"):
             return
         page += 1
