@@ -133,3 +133,44 @@ For changes beyond your profile, see the file map in the
 [README](README.md#editing-content). Lab descriptions, projects, and publications
 live in `content/labs/*.yaml`; news and events have their own content files.
 Follow the structure of an existing entry when editing these files.
+
+## Reviewing student and alumni submissions
+
+On `ltrc-ops`, run `sudo ltrc-profiles list` to fetch completed responses from
+OpnForm form 4. Replace 123 below with the submission ID.
+
+```sh
+sudo ltrc-profiles show 123
+sudo ltrc-profiles approve 123
+sudo ltrc-profiles export 123 > ~/profile-123.patch
+```
+
+Use `sudo ltrc-profiles reject 123` to decline a request. Both decisions require
+typed confirmation. Approval saves the exact patch shown for review. The
+follow-up email and change instructions stay out of the patch.
+
+For updates, blank fields preserve existing values. Read the change instructions
+and supply explicit removals, for example `--remove page --remove email`.
+Use `--target 'Exact Name'` or an existing profile URL to identify a listing.
+Pass the same options to both `show` and `approve`. Resolve duplicate or
+ambiguous entries manually. If a patch is stale, review it against current
+main before applying any edits by hand.
+
+From a clean website checkout based on the latest main, import the approved
+patch and review the resulting change.
+
+```sh
+scp ltrc-ops:profile-123.patch /tmp/profile-123.patch
+git apply --check /tmp/profile-123.patch
+git apply /tmp/profile-123.patch
+git diff -- content/people.yaml
+npm run build
+```
+
+Commit and publish through the usual website workflow. Approval records a
+review decision independently of Git publication.
+
+The server runs `scripts/review_profiles.py` from `/opt/opnform-poller/` via
+`/usr/local/sbin/ltrc-profiles`. It uses Python 3, requests, PyYAML and the API
+settings in `/etc/opnform-poller.env`. The decision history and approved
+patches live in `/var/lib/opnform-poller/profile-reviews.db`.
